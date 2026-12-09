@@ -5,7 +5,7 @@ on:
     types: [opened]
 
 permissions:
-  models: read
+  copilot-requests: write
   issues: write
 
 jobs:
@@ -13,12 +13,21 @@ jobs:
     name: AI Issue Completeness
     runs-on: ubuntu-latest
     steps:
+      - name: Set up Node.js
+        uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+
+      - name: Install Copilot CLI
+        run: npm install -g @github/copilot
+
       - name: Analyze issue with AI
         id: ai-response
-        uses: actions/ai-inference@v2
+        uses: actions/ai-inference@v3
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
         with:
-          token: ${{ secrets.GITHUB_TOKEN }}
-          max-tokens: 1000
+          model: auto
           system-prompt: |
             You are a GitHub issue assistant. Your task is to analyze newly opened issues for completeness.
 
@@ -39,4 +48,4 @@ jobs:
         with:
           token: ${{ secrets.GITHUB_TOKEN }}
           issue-number: ${{ github.event.issue.number }}
-          body: ${{ steps.ai-response.outputs.response }}      
+          body: ${{ steps.ai-response.outputs.response }}

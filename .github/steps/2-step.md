@@ -46,11 +46,11 @@ We'll follow the three-step pattern: gathering context from issue events, proces
        types: [opened]
 
    permissions:
-     models: read
+     copilot-requests: write
      issues: write
    ```
 
-   This workflow will run whenever a new issue is opened with the permissions to access GitHub Models and to write new issue comments.
+   This workflow will run whenever a new issue is opened with the permissions to make Copilot requests and to write new issue comments. Copilot access must be enabled for the repository.
 
    > ❗ **Caution:** Copy the contents as provided, as this exact workflow name (`Issue Completeness`) is required to progress to next steps of this exercise.
 
@@ -66,12 +66,21 @@ We'll follow the three-step pattern: gathering context from issue events, proces
        name: AI Issue Completeness
        runs-on: ubuntu-latest
        steps:
+         - name: Set up Node.js
+           uses: actions/setup-node@v6
+           with:
+             node-version: '24'
+
+         - name: Install Copilot CLI
+           run: npm install -g @github/copilot
+
          - name: Analyze issue with AI
            id: ai-response
-           uses: actions/ai-inference@v2
+           uses: actions/ai-inference@v3
+           env:
+             GITHUB_TOKEN: {% raw %}${{ github.token }}{% endraw %}
            with:
-             token: {% raw %}${{ secrets.GITHUB_TOKEN }}{% endraw %}
-             max-tokens: 1000
+             model: auto
              system-prompt: |
                You are a GitHub issue assistant. Your task is to analyze newly opened issues for completeness.
 
@@ -89,7 +98,7 @@ We'll follow the three-step pattern: gathering context from issue events, proces
                ---
    ```
 
-   > 🪧 **Note:** The **`max-tokens`** parameter is used to control the maximum length of the response. Low values could mean the response is cut off halway.
+   The action uses the Copilot CLI installed in the preceding step. The system prompt asks for a concise response.
 
 1. Now let's add a step that will post the issue comment using the `ai-inference` `response` output:
 
