@@ -21,6 +21,7 @@ jobs:
         id: ai-response
         uses: actions/ai-inference@v3
         with:
+          model: auto
           prompt: |
             Give me a programming joke.
         env:

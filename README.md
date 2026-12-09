@@ -14,7 +14,8 @@ Remember, it's self-paced so feel free to take a break! ☕️
 
 The **Ask AI** workflow uses Copilot CLI with the built-in `GITHUB_TOKEN`.
 It requires Copilot CLI access and bills usage to the repository owner's
-Copilot seat. See [Copilot CLI in GitHub Actions](https://docs.github.com/en/copilot/how-tos/copilot-cli/use-copilot-cli-in-actions).
+Copilot seat. It uses automatic model selection instead of relying on the
+action's default model. See [Copilot CLI in GitHub Actions](https://docs.github.com/en/copilot/how-tos/copilot-cli/use-copilot-cli-in-actions).
 
 &copy; 2025 GitHub &bull; [Code of Conduct](https://www.contributor-covenant.org/version/2/1/code_of_conduct/code_of_conduct.md) &bull; [MIT License](https://gh.io/mit)
 
